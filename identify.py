@@ -1,14 +1,20 @@
 
 # identify.py
 
-import face_recognition
 import os
 import cv2
 import numpy as np
 
+# Face recognition is optional for browser deployment
+try:
+    import face_recognition
+except ImportError:
+    face_recognition = None
+
 
 def calculate_blurriness(image_crop):
-    """Calculates a sharpness score for a cropped image. Higher is sharper."""
+    """Calculates a sharpness score for a cropped image."""
+
     if len(image_crop.shape) == 3:
         gray = cv2.cvtColor(image_crop, cv2.COLOR_RGB2GRAY)
     else:
@@ -21,7 +27,11 @@ def calculate_blurriness(image_crop):
 def setup_known_faces(known_faces_dir='known_faces'):
     """Scans the known_faces directory and learns each face."""
 
-    # Check whether the known_faces folder exists
+    # Skip face recognition if its package is unavailable
+    if face_recognition is None:
+        print("[WARNING] Face recognition unavailable. Skipping.")
+        return [], []
+
     if not os.path.exists(known_faces_dir):
         print(
             "[WARNING] Known faces folder not found. "
@@ -66,14 +76,18 @@ def identify_and_crop_faces(
     known_face_names
 ):
     """
-    Finds all faces, sorts them into known and unknown,
-    and returns their names and cropped images (in RGB format).
+    Finds faces, identifies known people, and returns cropped images.
+    Returns empty lists when face recognition is unavailable.
     """
+
+    if face_recognition is None:
+        return [], []
 
     known_person_data = []
     unknown_face_crops = []
 
     face_locations = face_recognition.face_locations(image_array)
+
     face_encodings = face_recognition.face_encodings(
         image_array,
         face_locations
