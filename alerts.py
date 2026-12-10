@@ -14,9 +14,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 # --- Your Email Credentials ---
-IL_sender = os.getenv('mytaskviolencedetection@gmail.com')
-IL_password = os.getenv('ucgasbbjruvtdrag')
-IL_receiver = os.getenv('keenalagowhathi@gmail.com')
+EMAIL_SENDER = os.getenv('mytaskviolencedetection@gmail.com')
+EMAIL_PASSWORD = os.getenv('ucgasbbjruvtdrag')
+EMAIL_RECEIVER = os.getenv('keenalagowhathi@gmail.com')
 
 # --- Your Twilio Credentials ---
 from dotenv import load_dotenv
